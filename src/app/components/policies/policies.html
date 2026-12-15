@@ -1,0 +1,133 @@
+<div class="page-shell">
+  <header class="top-bar">
+    <div>
+      <span class="badge">ClauseDesk • Insurance Portal</span>
+      <h1>Insurance Policy Application</h1>
+      <p class="subtitle">Policy details bharo aur existing policies dekho—form mein help ke liye bot assistant saath hai.</p>
+    </div>
+    <button type="button" class="btn-secondary" (click)="loadPolicies()" [disabled]="loading">
+      {{ loading ? 'Refreshing...' : 'Refresh List' }}
+    </button>
+  </header>
+
+  @if (errorMsg) {
+    <div class="alert alert-error">{{ errorMsg }}</div>
+  }
+
+  <div class="workspace-grid">
+    <!-- Left / Main: Insurance Policy Form -->
+    <section class="card form-card">
+      <div class="card-header">
+        <h2>New Policy Details</h2>
+        <span class="hint-pill">Required *</span>
+      </div>
+
+      <form (ngSubmit)="onCreatePolicy()" class="policy-form">
+        <div class="form-row two-col">
+          <div class="field">
+            <label for="title">Policy Title *</label>
+            <input
+              id="title"
+              type="text"
+              name="title"
+              [(ngModel)]="newPolicy.title"
+              placeholder="e.g. Family Health Shield Plus"
+              required
+            />
+          </div>
+
+          <div class="field">
+            <label for="category">Insurance Category</label>
+            <select id="category" name="category" [(ngModel)]="newPolicy.category">
+              <option value="">Select Category (Default: General)</option>
+              <option value="Health Insurance">Health Insurance</option>
+              <option value="Term Life Insurance">Term Life Insurance</option>
+              <option value="Motor Insurance">Motor Insurance</option>
+              <option value="General">General</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="field">
+          <label for="description">Coverage & Policy Notes *</label>
+          <textarea
+            id="description"
+            name="description"
+            [(ngModel)]="newPolicy.description"
+            rows="4"
+            placeholder="Coverage scope, sum insured details, nominee/eligibility notes ya customer requirements likho..."
+            required
+          ></textarea>
+        </div>
+
+        <div class="form-actions">
+          <button type="submit" class="btn-primary" [disabled]="submitting">
+            {{ submitting ? 'Saving Policy...' : 'Submit & Save Policy' }}
+          </button>
+        </div>
+      </form>
+    </section>
+
+    <!-- Right: Interactive Form Assistant Bot -->
+    <aside class="card bot-card">
+      <div class="card-header">
+        <h2>Form Assistant Bot</h2>
+        <span class="status-dot">{{ botLoading ? 'Thinking...' : 'Online' }}</span>
+      </div>
+
+      <div class="chat-messages">
+        @for (msg of chatMessages; track $index) {
+          <div class="chat-bubble" [class.user-msg]="msg.sender === 'user'" [class.bot-msg]="msg.sender === 'bot'">
+            <span class="sender-label">{{ msg.sender === 'user' ? 'You' : 'Assistant' }}</span>
+            <p>{{ msg.text }}</p>
+          </div>
+        }
+      </div>
+
+      <form (ngSubmit)="onAskBot()" class="chat-input-row">
+        <input
+          type="text"
+          name="botPrompt"
+          [(ngModel)]="botInput"
+          placeholder="Form ke baare mein poochho..."
+          [disabled]="botLoading"
+          required
+        />
+        <button type="submit" class="btn-primary chat-send-btn" [disabled]="botLoading || !botInput.trim()">
+          Send
+        </button>
+      </form>
+    </aside>
+  </div>
+
+  <!-- Bottom: Saved Policies List -->
+  <section class="card list-card">
+    <div class="card-header">
+      <h2>Active Policies</h2>
+      <span class="count-badge">{{ policies.length }} {{ policies.length === 1 ? 'Policy' : 'Policies' }}</span>
+    </div>
+
+    @if (loading) {
+      <div class="loading-box">Loading policies...</div>
+    } @else if (policies.length === 0) {
+      <div class="empty-box">
+        <p>Abhi koi policy save nahi hui hai. Upar form se pehli policy add karo.</p>
+      </div>
+    } @else {
+      <div class="policy-grid">
+        @for (policy of policies; track policy.id ?? policy.title) {
+          <article class="policy-item">
+            <div class="policy-top">
+              <h3>{{ policy.title }}</h3>
+              <span class="tag">{{ policy.category || 'General' }}</span>
+            </div>
+            <p class="policy-desc">{{ policy.description }}</p>
+            @if (policy.createdAt) {
+              <small class="meta">Created: {{ policy.createdAt }}</small>
+            }
+          </article>
+        }
+      </div>
+    }
+  </section>
+</div>

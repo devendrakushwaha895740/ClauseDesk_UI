@@ -1,0 +1,61 @@
+<div style="max-width: 360px; margin: 40px auto; font-family: sans-serif;">
+  <h2>ClauseDesk Register</h2>
+
+  <form (ngSubmit)="onRegister()">
+    <div style="margin-bottom: 12px;">
+      <label>Full Name</label><br />
+      <input
+        type="text"
+        name="fullName"
+        [(ngModel)]="formData.fullName"
+        required
+        style="width: 100%; padding: 8px;"
+      />
+    </div>
+
+    <div style="margin-bottom: 12px;">
+      <label>Email</label><br />
+      <input
+        type="email"
+        name="email"
+        [(ngModel)]="formData.email"
+        required
+        style="width: 100%; padding: 8px;"
+      />
+    </div>
+
+    <div style="margin-bottom: 12px;">
+      <label>Password</label><br />
+      <input
+        type="password"
+        name="password"
+        [(ngModel)]="formData.password"
+        required
+        style="width: 100%; padding: 8px;"
+      />
+    </div>
+
+    <div style="margin-bottom: 12px;">
+      <label>Role</label><br />
+      <select
+        name="role"
+        [(ngModel)]="formData.role"
+        style="width: 100%; padding: 8px;"
+      >
+        <option value="User">User</option>
+        <option value="Admin">Admin</option>
+      </select>
+    </div>
+
+    <button type="submit" [disabled]="loading" style="padding: 8px 16px;">
+      {{ loading ? 'Registering...' : 'Register' }}
+    </button>
+  </form>
+
+  @if (errorMsg) {
+    <p style="color: red; margin-top: 10px;">{{ errorMsg }}</p>
+  }
+  <p style="margin-top: 12px;">
+    Already have an account? <a routerLink="/login">Login here</a>
+  </p>
+</div>

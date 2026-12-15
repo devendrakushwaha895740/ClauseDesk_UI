@@ -1,0 +1,43 @@
+<div class="auth-page">
+  <div class="auth-card">
+    <div class="auth-brand">
+      <span class="auth-badge">ClauseDesk</span>
+      <h1>Welcome Back</h1>
+      <p>Apne account mein sign in karo aur policies manage karo.</p>
+    </div>
+
+    @if (errorMsg) {
+      <div class="auth-error">{{ errorMsg }}</div>
+    }
+
+    <form (ngSubmit)="onLogin()" class="auth-form">
+      <div class="auth-field">
+        <label for="email">Email / Username</label>
+        <input
+          id="email"
+          type="text"
+          name="email"
+          [(ngModel)]="credential.email"
+          placeholder="name@company.com"
+          required
+        />
+      </div>
+
+      <div class="auth-field">
+        <label for="password">Password</label>
+        <input
+          id="password"
+          type="password"
+          name="password"
+          [(ngModel)]="credential.password"
+          placeholder="••••••••"
+          required
+        />
+      </div>
+
+      <button type="submit" class="auth-btn" [disabled]="loading">
+        {{ loading ? 'Signing in...' : 'Sign In' }}
+      </button>
+    </form>
+  </div>
+</div>
